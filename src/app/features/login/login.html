@@ -1,0 +1,61 @@
+<main>
+  <div class="content">
+    <div class="intro">
+      <h1>Employee Backoffice</h1>
+      <p>Log in to manage employee data.</p>
+    </div>
+
+    <form [formRoot]="loginForm">
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          autocomplete="username"
+          aria-describedby="username-error"
+          [attr.aria-invalid]="usernameError() !== ''"
+          [formField]="loginForm.username"
+        />
+        <span class="error" id="username-error" aria-live="polite">{{ usernameError() }}</span>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          aria-describedby="password-error"
+          [attr.aria-invalid]="passwordError() !== ''"
+          [formField]="loginForm.password"
+        />
+        <span class="error" id="password-error" aria-live="polite">{{ passwordError() }}</span>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+
+    <section class="demo" aria-labelledby="demo-title">
+      <span id="demo-title">Demo account</span>
+      <dl>
+        <div>
+          <dt>Username</dt>
+          <dd>admin</dd>
+        </div>
+        <div>
+          <dt>Password</dt>
+          <dd>admin123</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</main>
+
+<aside aria-label="ID card preview">
+  <div class="hanger large">
+    <app-lanyard size="large" />
+    <app-badge size="large" [name]="displayName()" [username]="username()" />
+  </div>
+  <div class="hanger wide">
+    <app-lanyard size="wide" />
+    <app-badge size="wide" [name]="displayName()" [username]="username()" />
+  </div>
+</aside>

@@ -1,0 +1,12 @@
+// Ponsel sampai 767px, tablet 768 sampai 1279px, desktop mulai 1280px.
+@mixin below-desktop {
+  @media (max-width: 1279px) {
+    @content;
+  }
+}
+
+@mixin phone {
+  @media (max-width: 767px) {
+    @content;
+  }
+}

@@ -1,0 +1,27 @@
+@if (size() === 'mini') {
+  <span class="strip"></span>
+  <span class="initials">{{ initials() }}</span>
+} @else {
+  <div class="strip">
+    <span class="hole"></span>
+    @if (size() !== 'wide') {
+      <span class="label">{{ label() }}</span>
+    }
+  </div>
+  <div class="body">
+    <div class="photo" aria-hidden="true">
+      @if (initials()) {
+        {{ initials() }}
+      } @else {
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21a8 8 0 0 1 16 0z" />
+        </svg>
+      }
+    </div>
+    <div class="text">
+      <span class="name">{{ name() }}</span>
+      <span class="username">{{ username() }}</span>
+    </div>
+  </div>
+}

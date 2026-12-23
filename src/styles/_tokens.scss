@@ -1,0 +1,16 @@
+:root {
+  --color-desk: #e6eceb; // latar halaman
+  --color-card: #ffffff; // kartu, tabel, form
+  --color-ink: #16262b; // teks utama, hover tombol utama
+  --color-muted: #51656b; // teks sekunder, garis input
+  --color-blue: #003d79; // header, tombol utama, fokus
+  --color-yellow: #ffb700; // tali dan klip lanyard, garis header, notifikasi edit
+  --color-delete: #b3261e; // notifikasi delete, pesan error
+  --color-success: #1e7a46; // notifikasi tersimpan
+
+  --radius-card: 16px;
+  --radius-panel: 8px;
+  --radius-control: 6px;
+
+  --font: 'Archivo Variable', Arial, sans-serif;
+}

@@ -1,0 +1,247 @@
+:host {
+  --strip-text: var(--color-card);
+  --hole-color: var(--color-desk);
+
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--color-card);
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius-card);
+}
+
+// Kartu Backoffice di Login: strip kuning, lubang biru, tanpa bingkai.
+:host(.brand) {
+  --strip-color: var(--color-yellow);
+  --strip-text: var(--color-ink);
+  --hole-color: var(--color-blue);
+
+  border: 0;
+}
+
+.strip {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--strip-color);
+  color: var(--strip-text);
+}
+
+.hole {
+  flex: none;
+  background: var(--hole-color);
+}
+
+.label,
+.name,
+.username {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.label {
+  box-sizing: border-box;
+  padding: 0 12px;
+  font-weight: 600;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.photo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-panel);
+  background: var(--color-desk);
+  font-weight: 700;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.name {
+  font-weight: 700;
+  font-stretch: 75%;
+}
+
+// Kartu besar dan sedang punya ruang untuk dua baris, jadi nama panjang tidak dipotong.
+:host([data-size='large']) .name,
+:host([data-size='medium']) .name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.username {
+  color: var(--color-muted);
+}
+
+:host([data-size='large']) {
+  width: 320px;
+  height: 448px;
+
+  .strip {
+    height: 88px;
+    padding-top: 12px;
+    gap: 12px;
+  }
+
+  .hole {
+    width: 64px;
+    height: 12px;
+    border-radius: 6px;
+  }
+
+  .label {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .body {
+    padding: 32px 16px 0;
+  }
+
+  .photo {
+    width: 136px;
+    height: 160px;
+    font-size: 44px;
+    line-height: 48px;
+  }
+
+  .name {
+    margin-top: 28px;
+    font-size: 44px;
+    line-height: 48px;
+  }
+
+  .username {
+    margin-top: 8px;
+  }
+}
+
+:host([data-size='medium']) {
+  width: 200px;
+  min-height: 280px;
+
+  .strip {
+    height: 60px;
+    padding-top: 8px;
+    gap: 8px;
+  }
+
+  .hole {
+    width: 40px;
+    height: 8px;
+    border-radius: 4px;
+  }
+
+  .label {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .body {
+    padding: 20px 12px 12px;
+  }
+
+  .photo {
+    width: 84px;
+    height: 96px;
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .name {
+    margin-top: 20px;
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .username {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+:host([data-size='wide']) {
+  width: 280px;
+
+  .strip {
+    height: 20px;
+    justify-content: center;
+  }
+
+  .hole {
+    width: 40px;
+    height: 8px;
+    border-radius: 4px;
+  }
+
+  .body {
+    flex-direction: row;
+    gap: 12px;
+    padding: 12px 16px;
+    text-align: left;
+  }
+
+  .photo {
+    width: 48px;
+    height: 56px;
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .text {
+    flex: 1 1 0;
+    align-items: flex-start;
+  }
+
+  .name {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .username {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+// Kartu kecil di samping nama pada tabel.
+:host([data-size='mini']) {
+  flex: none;
+  width: 32px;
+  height: 44px;
+  border-radius: 4px;
+  text-align: center;
+
+  .strip {
+    display: block;
+    height: 12px;
+  }
+
+  .initials {
+    display: block;
+    font-size: 14px;
+    line-height: 28px;
+    font-weight: 700;
+    font-stretch: 75%;
+  }
+}
