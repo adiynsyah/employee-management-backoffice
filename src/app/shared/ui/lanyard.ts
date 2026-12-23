@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 
-export type LanyardSize = 'large' | 'medium' | 'wide';
+export type LanyardSize = 'large' | 'hanging' | 'medium' | 'wide';
 
 interface LanyardShape {
   width: number;
@@ -18,6 +18,14 @@ const SHAPES: Record<LanyardSize, LanyardShape> = {
     overlap: 20,
     strap: 'M28 -8L108 184H132L212 -8H184L120 152L56 -8Z',
     clip: { x: 112, y: 176, width: 16, height: 36, radius: 4 },
+  },
+  // Kartu besar yang tergantung langsung dari garis header, seperti di Detail.
+  hanging: {
+    width: 240,
+    height: 196,
+    overlap: 20,
+    strap: 'M32 0L108 168H132L208 0H180L120 136L60 0Z',
+    clip: { x: 112, y: 160, width: 16, height: 36, radius: 4 },
   },
   medium: {
     width: 160,

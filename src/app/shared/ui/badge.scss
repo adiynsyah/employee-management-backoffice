@@ -65,6 +65,10 @@
   font-weight: 700;
 }
 
+.person {
+  color: var(--color-muted);
+}
+
 .text {
   display: flex;
   flex-direction: column;
@@ -88,6 +92,7 @@
   overflow-wrap: anywhere;
 }
 
+.placeholder,
 .username {
   color: var(--color-muted);
 }
@@ -122,6 +127,11 @@
     height: 160px;
     font-size: 44px;
     line-height: 48px;
+  }
+
+  .person {
+    width: 72px;
+    height: 72px;
   }
 
   .name {
@@ -165,6 +175,11 @@
     height: 96px;
     font-size: 28px;
     line-height: 32px;
+  }
+
+  .person {
+    width: 44px;
+    height: 44px;
   }
 
   .name {
@@ -211,6 +226,11 @@
   .text {
     flex: 1 1 0;
     align-items: flex-start;
+  }
+
+  .person {
+    width: 32px;
+    height: 32px;
   }
 
   .name {

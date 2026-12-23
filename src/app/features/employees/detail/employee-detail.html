@@ -1,0 +1,74 @@
+<h1 class="visually-hidden">{{ name() }}</h1>
+
+<div class="hanger large" aria-hidden="true">
+  <app-lanyard size="hanging" [strapColor]="color()" clipColor="var(--color-yellow)" />
+  <app-badge
+    size="large"
+    [name]="name()"
+    [username]="username()"
+    [color]="color()"
+    [label]="label()"
+    [unknown]="!employee()"
+  />
+</div>
+<div class="hanger medium" aria-hidden="true">
+  <app-lanyard size="medium" [strapColor]="color()" clipColor="var(--color-yellow)" />
+  <app-badge
+    size="medium"
+    [name]="name()"
+    [username]="username()"
+    [color]="color()"
+    [label]="label()"
+    [unknown]="!employee()"
+  />
+</div>
+
+<div class="content">
+  @if (employee(); as person) {
+    <dl class="panel">
+      <div>
+        <dt>Username</dt>
+        <dd>{{ person.username }}</dd>
+      </div>
+      <div>
+        <dt>First name</dt>
+        <dd>{{ person.firstName }}</dd>
+      </div>
+      <div>
+        <dt>Last name</dt>
+        <dd>{{ person.lastName }}</dd>
+      </div>
+      <div>
+        <dt>Email</dt>
+        <dd>{{ person.email }}</dd>
+      </div>
+      <div>
+        <dt>Birth date</dt>
+        <dd>{{ person.birthDate | date: birthDateFormat }}</dd>
+      </div>
+      <div>
+        <dt>Group</dt>
+        <dd>{{ person.group }}</dd>
+      </div>
+      <div>
+        <dt>Status</dt>
+        <dd><app-status-tag [status]="person.status" /></dd>
+      </div>
+      <div>
+        <dt>Basic salary</dt>
+        <dd>{{ person.basicSalary | rupiah }}</dd>
+      </div>
+      <div>
+        <dt>Description</dt>
+        <dd class="description">{{ person.description }}</dd>
+      </div>
+    </dl>
+    <button type="button" class="button-primary" (click)="back()">OK</button>
+  } @else {
+    <div class="panel message">
+      <p class="title">No employee has the username {{ username() }}.</p>
+      <p>Check the address, or go back to the list to find the right person.</p>
+    </div>
+    <button type="button" class="button-primary" (click)="back()">Back to employees</button>
+  }
+</div>

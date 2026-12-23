@@ -23,6 +23,10 @@ export class Badge {
   readonly username = input('');
   readonly color = input<string>();
   readonly label = input('Backoffice');
+  /** Kartu untuk orang yang tidak ditemukan: foto diganti ikon garis, bukan inisial. */
+  readonly unknown = input(false);
+  /** Tampil dengan warna redup selama nama belum diisi. */
+  readonly namePlaceholder = input('Your name');
 
   protected readonly initials = computed(() => initialsOf(this.name()));
 }

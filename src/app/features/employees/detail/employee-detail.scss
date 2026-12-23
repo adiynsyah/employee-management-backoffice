@@ -1,0 +1,155 @@
+@use 'styles/breakpoints' as bp;
+
+// Desktop: kartu besar di kiri, dan data sejajar dengan bagian bawah kartu.
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 48px 96px;
+  padding-bottom: 48px;
+
+  @include bp.below-desktop {
+    align-items: flex-start;
+    gap: 32px 48px;
+  }
+
+  @include bp.phone {
+    gap: 0;
+    padding-bottom: 32px;
+  }
+}
+
+.hanger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.large {
+  flex: 1 0 320px;
+  // Tali tetap menempel di header walaupun datanya lebih tinggi dari kartu.
+  align-self: flex-start;
+
+  @include bp.below-desktop {
+    display: none;
+  }
+}
+
+.medium {
+  display: none;
+
+  @include bp.below-desktop {
+    display: flex;
+    flex: 0 0 200px;
+  }
+
+  @include bp.phone {
+    flex: 1 0 100%;
+  }
+}
+
+.content {
+  flex: 999 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 32px;
+
+  @include bp.below-desktop {
+    flex-basis: 400px;
+  }
+
+  @include bp.phone {
+    flex: 1 0 100%;
+    padding-top: 24px;
+  }
+}
+
+.panel {
+  margin: 0;
+  background: var(--color-card);
+  border-radius: var(--radius-panel);
+}
+
+dl {
+  padding: 8px 32px;
+
+  @include bp.phone {
+    padding: 4px 16px;
+  }
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 24px;
+    min-height: 52px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-desk);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    @include bp.phone {
+      gap: 4px 12px;
+    }
+  }
+}
+
+dt {
+  flex: 0 0 144px;
+  color: var(--color-muted);
+
+  @include bp.phone {
+    flex-basis: 88px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+// Teks panjang tanpa spasi tetap dipatahkan supaya tidak melebar ke luar panel.
+dd {
+  flex: 1 1 200px;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+
+  @include bp.phone {
+    flex: 1 1 0;
+  }
+}
+
+// Baris baru yang diketik di form Add tetap terlihat.
+.description {
+  white-space: pre-line;
+}
+
+.message {
+  padding: 32px;
+
+  p {
+    margin: 8px 0 0;
+    color: var(--color-muted);
+  }
+
+  .title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 700;
+    color: var(--color-ink);
+    overflow-wrap: anywhere;
+  }
+}
+
+.button-primary {
+  align-self: flex-start;
+  min-width: 128px;
+
+  @include bp.phone {
+    align-self: stretch;
+  }
+}
