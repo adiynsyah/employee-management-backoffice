@@ -1,0 +1,75 @@
+:host {
+  display: block;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-delete);
+  }
+
+  svg {
+    flex: none;
+  }
+}
+
+.trigger-text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+// Pane overlay memakai flex, jadi panel perlu diminta mengisi lebar pane.
+.panel {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius-panel);
+  background: var(--color-card);
+  color: var(--color-ink);
+}
+
+.search {
+  padding: 12px;
+  border-bottom: 1px solid var(--color-desk);
+}
+
+.options {
+  max-height: 264px;
+  overflow-y: auto;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 16px;
+  cursor: pointer;
+
+  &:hover,
+  &[data-active='true'] {
+    background: var(--color-desk);
+  }
+
+  &[aria-selected='true'] {
+    font-weight: 600;
+  }
+}
+
+.swatch {
+  flex: none;
+  width: 8px;
+  height: 20px;
+}
+
+.no-match {
+  margin: 0;
+  padding: 12px 16px;
+  color: var(--color-muted);
+}

@@ -1,3 +1,8 @@
 @use '@fontsource-variable/archivo/wdth.css';
+@use '@angular/cdk' as cdk;
 @use './styles/tokens';
 @use './styles/base';
+@use './styles/controls';
+
+// Panel dropdown searchable-select ditempatkan oleh CDK Overlay.
+@include cdk.overlay();

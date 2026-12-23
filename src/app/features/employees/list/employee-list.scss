@@ -1,0 +1,209 @@
+@use 'styles/breakpoints' as bp;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 0 40px;
+}
+
+// Tinggi nol supaya notifikasi melayang di atas judul tanpa menggeser isi halaman.
+.toasts {
+  position: sticky;
+  top: 16px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 0;
+  margin-bottom: -24px;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 700;
+}
+
+.tools,
+.cards {
+  display: none;
+}
+
+.results {
+  overflow-x: auto;
+  border-radius: var(--radius-panel);
+  background: var(--color-card);
+}
+
+table {
+  width: 100%;
+  min-width: 1080px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+thead th {
+  padding: 4px;
+  border-bottom: 1px solid var(--color-muted);
+  text-align: left;
+
+  // Header angka rata kanan, mengikuti isi kolomnya.
+  &.number {
+    text-align: right;
+  }
+}
+
+.name {
+  width: 24%;
+}
+.email {
+  width: 23%;
+}
+.group {
+  width: 14%;
+}
+.status {
+  width: 11%;
+}
+.salary {
+  width: 15%;
+}
+.action {
+  width: 13%;
+
+  span {
+    padding: 0 12px;
+    font-weight: 600;
+  }
+}
+
+.empty {
+  padding: 48px 16px;
+  border-radius: var(--radius-panel);
+  background: var(--color-card);
+  text-align: center;
+
+  button {
+    margin-top: 20px;
+  }
+}
+
+.empty-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.empty-hint {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+}
+
+app-paginator {
+  margin-top: -8px;
+}
+
+@include bp.below-desktop {
+  table {
+    --sort-header-padding: 8px;
+
+    min-width: 0;
+  }
+
+  thead th {
+    padding: 4px 0;
+  }
+
+  .email {
+    display: none;
+  }
+
+  .action span {
+    padding: 0 8px;
+  }
+}
+
+@include bp.phone {
+  :host {
+    gap: 16px;
+    padding-top: 24px;
+  }
+
+  h1 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .toasts {
+    position: fixed;
+    top: auto;
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    height: auto;
+    margin: 0;
+  }
+
+  .tools {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .results {
+    overflow: visible;
+    background: none;
+  }
+
+  table {
+    display: none;
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  app-paginator {
+    margin-top: 0;
+  }
+}
+
+.filters-toggle {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 600;
+
+  svg {
+    flex: none;
+    transition: transform 200ms;
+  }
+
+  &[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+}
+
+.sort-by {
+  flex: 1.4 1 0;
+  min-width: 0;
+}

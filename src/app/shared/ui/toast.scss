@@ -1,0 +1,54 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 360px;
+  max-width: 100%;
+  min-height: 56px;
+  padding: 4px 4px 4px 16px;
+  border-radius: var(--radius-panel);
+  font-weight: 600;
+  animation: enter 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+:host([data-kind='edit']) {
+  background: var(--color-yellow);
+  color: var(--color-ink);
+}
+:host([data-kind='delete']) {
+  background: var(--color-delete);
+  color: var(--color-card);
+}
+svg {
+  flex: none;
+}
+.message {
+  flex: 1 1 0;
+}
+button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+}
+// Outline biru tidak terlihat di atas notifikasi delete yang merah.
+:host([data-kind='delete']) :focus-visible {
+  outline-color: var(--color-card);
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    animation: none;
+  }
+}

@@ -1,0 +1,78 @@
+:host {
+  --action-hover: var(--color-desk);
+
+  position: relative;
+  display: block;
+  padding: 8px 8px 4px 16px;
+  border-radius: var(--radius-panel);
+  background: var(--color-card);
+}
+
+.top,
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top {
+  gap: 12px;
+}
+
+.bottom {
+  gap: 8px;
+}
+
+// Link diperluas ke seluruh kartu. Tombol edit dan delete berada di atasnya.
+.person {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--color-ink);
+  text-decoration: none;
+
+  &:hover .name {
+    text-decoration: underline;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-panel);
+  }
+}
+
+.text {
+  min-width: 0;
+}
+
+.name,
+.group {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.group {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-muted);
+}
+
+app-status-tag {
+  flex: none;
+  margin-right: 8px;
+}
+
+.salary {
+  font-variant-numeric: tabular-nums;
+}

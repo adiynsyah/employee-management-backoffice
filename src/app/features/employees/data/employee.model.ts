@@ -26,3 +26,17 @@ export const EMPLOYEE_GROUPS = [
   'Customer Support',
 ] as const;
 export type EmployeeGroup = (typeof EMPLOYEE_GROUPS)[number];
+
+/** Warna strip kartu ID tiap group. Semuanya cukup gelap untuk teks putih. */
+export const GROUP_COLORS: Record<EmployeeGroup, string> = {
+  Engineering: '#00788A',
+  Product: '#55701A',
+  Design: '#2468B4',
+  Finance: '#5A3E9B',
+  'Human Resources': '#7D2E7A',
+  Legal: '#4A5560',
+  Marketing: '#A14B00',
+  Operations: '#5A2E1A',
+  Sales: '#7A5A00',
+  'Customer Support': '#C04A78',
+};

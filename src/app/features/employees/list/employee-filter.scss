@@ -1,0 +1,59 @@
+@use 'styles/breakpoints' as bp;
+
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.name {
+  flex: 2 1 280px;
+}
+
+.group {
+  flex: 1 1 220px;
+}
+
+.status {
+  flex: 1 1 180px;
+}
+
+@include bp.below-desktop {
+  .name {
+    flex-basis: 192px;
+  }
+
+  .group {
+    flex-basis: 168px;
+  }
+
+  .status {
+    flex-basis: 144px;
+  }
+}
+
+// Di ponsel filter disembunyikan di panel lipat yang dibuka tombol "Filters".
+@include bp.phone {
+  :host {
+    display: none;
+  }
+
+  :host(.open) {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    padding: 16px;
+    border-radius: var(--radius-panel);
+    background: var(--color-card);
+  }
+
+  .field {
+    flex: none;
+  }
+}

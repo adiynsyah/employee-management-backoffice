@@ -1,0 +1,107 @@
+<div class="toasts" role="status">
+  @if (toaster.current(); as current) {
+    <app-toast [kind]="current.kind" [message]="current.message" (closed)="toaster.dismiss()" />
+  }
+</div>
+
+<div class="heading">
+  <h1>Employees</h1>
+  <a class="button-primary" routerLink="new" queryParamsHandling="preserve">Add employee</a>
+</div>
+
+<div class="tools">
+  <button
+    type="button"
+    class="control filters-toggle"
+    aria-controls="employee-filters"
+    [attr.aria-expanded]="filtersOpen()"
+    (click)="filtersOpen.set(!filtersOpen())"
+  >
+    Filters{{ activeFilterCount() ? ' (' + activeFilterCount() + ')' : '' }}
+    <svg appIcon="chevron" />
+  </button>
+  <div class="sort-by">
+    <label class="field-label" for="sort-by">Sort by</label>
+    <div class="select">
+      <select id="sort-by" class="control" (change)="chooseSort($event)">
+        @for (option of sortOptions; track option.value) {
+          <option [value]="option.value" [selected]="option.value === sortOption()">
+            {{ option.label }}
+          </option>
+        }
+      </select>
+      <svg appIcon="chevron" />
+    </div>
+  </div>
+</div>
+
+<app-employee-filter
+  id="employee-filters"
+  [open]="filtersOpen()"
+  [name]="name()"
+  [group]="group()"
+  [status]="status()"
+  (nameChange)="filterBy({ name: $event }, true)"
+  (groupChange)="filterBy({ group: $event })"
+  (statusChange)="filterBy({ status: $event })"
+  (cleared)="clearFilters()"
+/>
+
+<div class="results">
+  <table>
+    <thead>
+      <tr>
+        @for (column of columns; track column.key) {
+          <th
+            appSortHeader
+            [class]="column.className"
+            [label]="column.label"
+            [direction]="column.key === sort() ? dir() : null"
+            (toggled)="toggleSort(column.key)"
+          ></th>
+        }
+        <th scope="col" class="action number"><span>Action</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (employee of rows(); track employee.username) {
+        <tr
+          app-employee-row
+          [employee]="employee"
+          (opened)="store.lastOpened.set(employee.username)"
+          (action)="notify($event, employee)"
+        ></tr>
+      }
+    </tbody>
+  </table>
+
+  <ul class="cards">
+    @for (employee of rows(); track employee.username) {
+      <li
+        app-employee-card
+        [employee]="employee"
+        (opened)="store.lastOpened.set(employee.username)"
+        (action)="notify($event, employee)"
+      ></li>
+    }
+  </ul>
+
+  @if (!total()) {
+    <div class="empty">
+      <p class="empty-title">No employees match these filters</p>
+      <p class="empty-hint">Change a filter or clear them all to see the full list.</p>
+      <button type="button" class="button-secondary" (click)="clearFilters()">Clear filters</button>
+    </div>
+  }
+</div>
+
+<app-paginator
+  itemLabel="employees"
+  [page]="currentPage()"
+  [pageCount]="pageCount()"
+  [size]="size()"
+  [sizes]="pageSizes"
+  [total]="total()"
+  (pageChange)="goToPage($event)"
+  (sizeChange)="changePageSize($event)"
+/>

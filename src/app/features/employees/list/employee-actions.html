@@ -1,0 +1,18 @@
+<button
+  type="button"
+  class="icon-button"
+  [attr.aria-label]="'Edit ' + name()"
+  [title]="'Edit ' + name()"
+  (click)="action.emit('edit')"
+>
+  <svg appIcon="edit" />
+</button>
+<button
+  type="button"
+  class="icon-button"
+  [attr.aria-label]="'Delete ' + name()"
+  [title]="'Delete ' + name()"
+  (click)="action.emit('delete')"
+>
+  <svg appIcon="delete" />
+</button>

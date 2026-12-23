@@ -1,0 +1,111 @@
+@use 'styles/breakpoints' as bp;
+
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.rows {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+select {
+  width: auto;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.step,
+.number {
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  font-weight: 600;
+
+  &:not(:disabled, [aria-current]):hover {
+    background: var(--color-card);
+  }
+
+  &:disabled {
+    color: var(--color-muted);
+    cursor: not-allowed;
+  }
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 0 8px;
+}
+
+[aria-current='page'] {
+  background: var(--color-blue);
+  color: var(--color-card);
+}
+
+.gap {
+  color: var(--color-muted);
+}
+
+.narrow-only,
+.position {
+  display: none;
+}
+
+// Tablet: Previous dan Next menjadi panah supaya muat satu baris.
+@include bp.below-desktop {
+  .wide-only {
+    display: none;
+  }
+
+  .narrow-only {
+    display: block;
+  }
+}
+
+// Ponsel: ringkasan dan Rows di baris pertama, "Page 1 of 12" di baris kedua.
+@include bp.phone {
+  .controls {
+    display: contents;
+  }
+
+  nav {
+    flex: 1 0 100%;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .number {
+    display: none;
+  }
+
+  .position {
+    display: block;
+  }
+}

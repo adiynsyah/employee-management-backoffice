@@ -1,4 +1,4 @@
-import { filterEmployees, fullName, paginate, sortEmployees } from './employee-query';
+import { filterEmployees, fullName, nextSort, paginate, sortEmployees } from './employee-query';
 import { createSeedEmployees } from './employee.seed';
 
 describe('employee-query', () => {
@@ -60,5 +60,20 @@ describe('employee-query', () => {
 
   it('returns the remaining items on the last page', () => {
     expect(paginate([1, 2, 3, 4, 5], 3, 2)).toEqual([5]);
+  });
+
+  it('cycles a column from ascending to descending to the original order', () => {
+    const ascending = nextSort({ key: null, direction: 'asc' }, 'basicSalary');
+    const descending = nextSort(ascending, 'basicSalary');
+    expect(ascending).toEqual({ key: 'basicSalary', direction: 'asc' });
+    expect(descending).toEqual({ key: 'basicSalary', direction: 'desc' });
+    expect(nextSort(descending, 'basicSalary')).toEqual({ key: null, direction: 'asc' });
+  });
+
+  it('starts ascending when switching to another column', () => {
+    expect(nextSort({ key: 'name', direction: 'desc' }, 'group')).toEqual({
+      key: 'group',
+      direction: 'asc',
+    });
   });
 });

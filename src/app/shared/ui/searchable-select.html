@@ -1,0 +1,76 @@
+<button
+  type="button"
+  cdkOverlayOrigin
+  #origin="cdkOverlayOrigin"
+  #trigger
+  class="trigger control"
+  [id]="inputId()"
+  [attr.aria-labelledby]="labelledBy() ? labelledBy() + ' ' + inputId() + '-value' : null"
+  [attr.aria-describedby]="inputId() + '-error'"
+  [attr.aria-invalid]="touched() && invalid()"
+  aria-haspopup="dialog"
+  [attr.aria-expanded]="isOpen()"
+  (click)="isOpen.set(!isOpen())"
+>
+  <span class="trigger-text" [id]="inputId() + '-value'">{{ value() || placeholder() }}</span>
+  <svg appIcon="chevron" />
+</button>
+
+<ng-template
+  cdkConnectedOverlay
+  cdkConnectedOverlayMatchWidth
+  [cdkConnectedOverlayOrigin]="origin"
+  [cdkConnectedOverlayOpen]="isOpen()"
+  [cdkConnectedOverlayOffsetY]="4"
+  (overlayOutsideClick)="close()"
+  (detach)="close()"
+>
+  <div
+    class="panel"
+    role="dialog"
+    [attr.aria-label]="searchLabel()"
+    cdkTrapFocus
+    cdkTrapFocusAutoCapture
+  >
+    <div class="search">
+      <input
+        ngCombobox
+        #combobox="ngCombobox"
+        alwaysExpanded
+        class="control"
+        autocomplete="off"
+        [attr.aria-label]="searchLabel()"
+        [placeholder]="searchLabel()"
+        [(value)]="query"
+        (keydown.escape)="close()"
+      />
+    </div>
+    <ng-template ngComboboxPopup [combobox]="combobox">
+      <div
+        ngListbox
+        ngComboboxWidget
+        #listbox="ngListbox"
+        class="options"
+        focusMode="activedescendant"
+        selectionMode="explicit"
+        [tabindex]="-1"
+        [activeDescendant]="listbox.activeDescendant()"
+        [value]="selected()"
+        (valueChange)="select($event)"
+        (click)="close()"
+      >
+        @for (option of matches(); track option) {
+          <div ngOption class="option" [value]="option" [label]="option">
+            @if (swatches()[option]; as color) {
+              <span class="swatch" [style.background]="color" aria-hidden="true"></span>
+            }
+            {{ option }}
+          </div>
+        }
+      </div>
+    </ng-template>
+    @if (!matches().length) {
+      <p class="no-match">No match for "{{ query() }}".</p>
+    }
+  </div>
+</ng-template>

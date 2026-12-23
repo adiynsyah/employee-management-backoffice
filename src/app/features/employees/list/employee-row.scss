@@ -1,0 +1,95 @@
+@use 'styles/breakpoints' as bp;
+
+// Titik acuan untuk link nama yang diperluas ke seluruh baris. Safari mengabaikan
+// position: relative di <tr>, dan tanpa transform link itu menutupi seluruh halaman.
+:host {
+  position: relative;
+  transform: translate(0);
+}
+
+:host(:hover) > * {
+  background: var(--color-desk);
+}
+
+th,
+td {
+  padding: 4px 16px;
+  border-bottom: 1px solid var(--color-desk);
+  text-align: left;
+  font-weight: 400;
+}
+
+:host(:last-child) > * {
+  border-bottom: 0;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.email {
+  overflow-wrap: anywhere;
+}
+
+.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+app-employee-actions {
+  margin-right: -8px;
+}
+
+// Tablet: kolom email disembunyikan, teks lebih kecil supaya tabel muat.
+@include bp.below-desktop {
+  th,
+  td {
+    padding: 4px 8px;
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+
+  // Lebar nama terpanjang di data awal. Nama yang lebih panjang turun ke baris berikutnya.
+  .person {
+    gap: 8px;
+    min-width: 176px;
+  }
+
+  .name {
+    font-size: 16px;
+    line-height: 24px;
+    white-space: normal;
+  }
+
+  .email {
+    display: none;
+  }
+
+  app-status-tag {
+    padding: 3px 8px;
+  }
+}

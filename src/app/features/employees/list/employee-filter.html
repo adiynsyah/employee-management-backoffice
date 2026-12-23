@@ -1,0 +1,42 @@
+<div class="field name">
+  <label class="field-label" for="filter-name">Name</label>
+  <input
+    id="filter-name"
+    class="control"
+    type="text"
+    autocomplete="off"
+    placeholder="Search by name"
+    [value]="name()"
+    (input)="nameChange.emit(valueOf($event))"
+  />
+</div>
+
+<div class="field group">
+  <span class="field-label" id="filter-group-label">Group</span>
+  <app-searchable-select
+    inputId="filter-group"
+    labelledBy="filter-group-label"
+    placeholder="All groups"
+    emptyOption="All groups"
+    searchLabel="Search group"
+    [options]="groups"
+    [swatches]="groupColors"
+    [value]="group()"
+    (valueChange)="groupChange.emit($event)"
+  />
+</div>
+
+<div class="field status">
+  <label class="field-label" for="filter-status">Status</label>
+  <div class="select">
+    <select id="filter-status" class="control" (change)="statusChange.emit(valueOf($event))">
+      <option value="" [selected]="!status()">All statuses</option>
+      @for (option of statuses; track option) {
+        <option [value]="option" [selected]="option === status()">{{ option }}</option>
+      }
+    </select>
+    <svg appIcon="chevron" />
+  </div>
+</div>
+
+<button type="button" class="button-secondary" (click)="cleared.emit()">Clear filters</button>

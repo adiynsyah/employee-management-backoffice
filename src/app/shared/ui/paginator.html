@@ -1,0 +1,57 @@
+<span class="summary" aria-live="polite">{{ summary() }}</span>
+
+<div class="controls">
+  <div class="rows">
+    <label for="page-size">Rows<span class="wide-only"> per page</span></label>
+    <div class="select">
+      <select id="page-size" class="control" (change)="changeSize($event)">
+        @for (option of sizes(); track option) {
+          <option [value]="option" [selected]="option === size()">{{ option }}</option>
+        }
+      </select>
+      <svg appIcon="chevron" />
+    </div>
+  </div>
+
+  <nav aria-label="Pages">
+    <button
+      type="button"
+      class="step"
+      aria-label="Previous page"
+      [disabled]="isFirst()"
+      (click)="pageChange.emit(page() - 1)"
+    >
+      <span class="wide-only">Previous</span>
+      <svg appIcon="previous" class="narrow-only" />
+    </button>
+
+    <span class="position">Page {{ page() }} of {{ pageCount() }}</span>
+
+    @for (item of items(); track $index) {
+      @if (item === 'gap') {
+        <span class="number gap" aria-hidden="true">…</span>
+      } @else {
+        <button
+          type="button"
+          class="number"
+          [attr.aria-label]="'Page ' + item"
+          [attr.aria-current]="item === page() ? 'page' : null"
+          (click)="pageChange.emit(item)"
+        >
+          {{ item }}
+        </button>
+      }
+    }
+
+    <button
+      type="button"
+      class="step"
+      aria-label="Next page"
+      [disabled]="isLast()"
+      (click)="pageChange.emit(page() + 1)"
+    >
+      <span class="wide-only">Next</span>
+      <svg appIcon="next" class="narrow-only" />
+    </button>
+  </nav>
+</div>
