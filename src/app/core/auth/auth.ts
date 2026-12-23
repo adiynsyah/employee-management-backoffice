@@ -1,7 +1,7 @@
 import { computed, Service, signal } from '@angular/core';
 
 const DEMO_ACCOUNT = { username: 'admin', password: 'admin123' };
-const SESSION_KEY = 'session';
+const SESSION_KEY = 'employee-backoffice.session';
 
 /** Sesi disimpan di sessionStorage supaya bertahan saat refresh, tetapi hilang saat tab ditutup. */
 @Service()
