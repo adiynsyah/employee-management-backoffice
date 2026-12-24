@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { Icon } from './icon';
+import { Icon } from '../icon';
 
 export type ToastKind = 'edit' | 'delete' | 'saved';
 

@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { Icon } from '../../../shared/ui/icon';
-import { SearchableSelect } from '../../../shared/ui/searchable-select';
+import { SearchableSelect } from '../../../shared/ui/searchable-select/searchable-select';
 import { EMPLOYEE_GROUPS, EMPLOYEE_STATUSES, GROUP_COLORS } from '../data/employee.model';
 
 /** Kotak filter List. Nilainya dari URL, perubahannya dikirim ke halaman. */

@@ -1,6 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
-import { Icon } from './icon';
-import { pageItems } from './page-items';
+import { Icon } from '../icon';
+import { pageItems } from '../page-items/page-items';
 
 @Component({
   selector: 'app-paginator',

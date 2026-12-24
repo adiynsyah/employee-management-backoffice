@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FieldTree, form, FormField, FormRoot, pattern, required } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { Auth } from '../../core/auth/auth';
-import { Badge } from '../../shared/ui/badge';
+import { Badge } from '../../shared/ui/badge/badge';
 import { Lanyard } from '../../shared/ui/lanyard';
 import { nameFromUsername } from './name-from-username';
 

@@ -2,7 +2,7 @@ import { DatePipe, Location } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
 import { RupiahPipe } from '../../../shared/pipes/rupiah-pipe';
-import { Badge } from '../../../shared/ui/badge';
+import { Badge } from '../../../shared/ui/badge/badge';
 import { Lanyard } from '../../../shared/ui/lanyard';
 import { StatusTag } from '../../../shared/ui/status-tag';
 import { fullName } from '../data/employee-query';

@@ -4,7 +4,7 @@ import { Component, computed, ElementRef, input, model, signal, viewChild } from
 import { Combobox, ComboboxPopup, ComboboxWidget } from '@angular/aria/combobox';
 import { Listbox, Option } from '@angular/aria/listbox';
 import { FormValueControl } from '@angular/forms/signals';
-import { Icon } from './icon';
+import { Icon } from '../icon';
 
 @Component({
   selector: 'app-searchable-select',

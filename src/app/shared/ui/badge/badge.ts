@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { initialsOf } from './initials';
+import { initialsOf } from '../initials/initials';
 
 export type BadgeSize = 'large' | 'medium' | 'mini' | 'wide';
 

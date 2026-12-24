@@ -1,7 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RupiahPipe } from '../../../shared/pipes/rupiah-pipe';
-import { Badge } from '../../../shared/ui/badge';
+import { Badge } from '../../../shared/ui/badge/badge';
 import { StatusTag } from '../../../shared/ui/status-tag';
 import { fullName } from '../data/employee-query';
 import { Employee, GROUP_COLORS } from '../data/employee.model';

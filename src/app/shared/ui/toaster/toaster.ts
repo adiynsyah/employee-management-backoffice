@@ -1,5 +1,5 @@
 import { Service, signal } from '@angular/core';
-import { ToastKind } from './toast';
+import { ToastKind } from '../toast/toast';
 
 const TOAST_DURATION_MS = 4000;
 

@@ -1,10 +1,10 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { NavigationBehaviorOptions, Router, RouterLink } from '@angular/router';
 import { Icon } from '../../../shared/ui/icon';
-import { Paginator } from '../../../shared/ui/paginator';
+import { Paginator } from '../../../shared/ui/paginator/paginator';
 import { SortHeader } from '../../../shared/ui/sort-header';
-import { Toast } from '../../../shared/ui/toast';
-import { Toaster } from '../../../shared/ui/toaster';
+import { Toast } from '../../../shared/ui/toast/toast';
+import { Toaster } from '../../../shared/ui/toaster/toaster';
 import {
   fullName,
   ListQuery,

@@ -3,13 +3,13 @@ import { apply, form, FormField, FormRoot, validate } from '@angular/forms/signa
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { Router, RouterLink } from '@angular/router';
 import { provideIndonesianDates } from '../../../core/indonesian-date';
-import { Badge } from '../../../shared/ui/badge';
+import { Badge } from '../../../shared/ui/badge/badge';
 import { Field, FieldState } from '../../../shared/ui/field';
 import { Icon } from '../../../shared/ui/icon';
 import { Lanyard } from '../../../shared/ui/lanyard';
-import { SalaryInput } from '../../../shared/ui/salary-input';
-import { SearchableSelect } from '../../../shared/ui/searchable-select';
-import { Toaster } from '../../../shared/ui/toaster';
+import { SalaryInput } from '../../../shared/ui/salary-input/salary-input';
+import { SearchableSelect } from '../../../shared/ui/searchable-select/searchable-select';
+import { Toaster } from '../../../shared/ui/toaster/toaster';
 import { EmployeeStore } from '../data/employee-store';
 import { EMPLOYEE_GROUPS, EMPLOYEE_STATUSES, GROUP_COLORS } from '../data/employee.model';
 import { EMPTY_EMPLOYEE, employeeSchema, isUsernameTaken, toEmployee } from './employee-form';
