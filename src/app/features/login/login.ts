@@ -35,6 +35,14 @@ export class Login {
   /** Isi form saat Login terakhir ditekan. Pesan hanya tampil selama isinya belum diubah. */
   private readonly attempt = signal<Attempt | null>(null);
 
+  private readonly rejections = signal(0);
+  /** Berganti tiap login ditolak, supaya kartu menggeleng lagi walaupun isinya sama. */
+  protected readonly shake = computed(() => {
+    const count = this.rejections();
+    if (count === 0) return null;
+    return count % 2 ? 'odd' : 'even';
+  });
+
   protected readonly loginForm = form(
     this.credentials,
     (path) => {
@@ -72,7 +80,8 @@ export class Login {
     const credentials = this.credentials();
     const rejected = !this.auth.login(credentials.username, credentials.password);
     this.attempt.set({ credentials, rejected });
-    if (!rejected) await this.router.navigateByUrl('/employees');
+    if (rejected) this.rejections.update((count) => count + 1);
+    else await this.router.navigateByUrl('/employees');
   }
 }
 

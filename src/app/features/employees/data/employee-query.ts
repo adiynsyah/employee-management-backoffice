@@ -10,6 +10,21 @@ export interface FilterValues {
   status: string;
 }
 
+/** Semua yang menentukan isi List. Nama field-nya sama dengan yang ada di URL. */
+export interface ListQuery extends FilterValues {
+  sort: SortKey | null;
+  dir: SortDirection;
+  page: number;
+  size: number;
+}
+
+export interface ListResult {
+  rows: Employee[];
+  total: number;
+  page: number;
+  pageCount: number;
+}
+
 export interface SortState {
   key: SortKey | null;
   direction: SortDirection;
@@ -49,6 +64,15 @@ export function nextSort(current: SortState, key: SortKey): SortState {
 
 export function paginate<T>(items: T[], page: number, size: number): T[] {
   return items.slice((page - 1) * size, page * size);
+}
+
+/** Halaman di luar jangkauan, misalnya ?page=999, menjadi halaman terakhir. */
+export function queryEmployees(employees: Employee[], query: ListQuery): ListResult {
+  const found = filterEmployees(employees, query);
+  const sorted = sortEmployees(found, query.sort, query.dir);
+  const pageCount = Math.max(1, Math.ceil(found.length / query.size));
+  const page = Math.min(query.page, pageCount);
+  return { rows: paginate(sorted, page, query.size), total: found.length, page, pageCount };
 }
 
 function sortValue(employee: Employee, key: SortKey): string | number {

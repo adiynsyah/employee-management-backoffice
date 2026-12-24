@@ -28,6 +28,13 @@ describe('EmployeeStore', () => {
     expect(store.lastAdded()).toBe('raka.mahendra');
   });
 
+  it('hands out the last added employee only once', () => {
+    const store = TestBed.inject(EmployeeStore);
+    store.add(raka);
+    expect(store.takeLastAdded()).toBe('raka.mahendra');
+    expect(store.takeLastAdded()).toBeNull();
+  });
+
   it('keeps a new employee after the page is reloaded', () => {
     TestBed.inject(EmployeeStore).add(raka);
     TestBed.tick();

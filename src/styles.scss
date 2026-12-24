@@ -4,6 +4,7 @@
 @use './styles/base';
 @use './styles/controls';
 @use './styles/material';
+@use './styles/motion';
 
 // Panel dropdown searchable-select ditempatkan oleh CDK Overlay.
 @include cdk.overlay();

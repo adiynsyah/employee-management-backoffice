@@ -1,18 +1,17 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { NavigationBehaviorOptions, Params, Router, RouterLink } from '@angular/router';
+import { NavigationBehaviorOptions, Router, RouterLink } from '@angular/router';
 import { Icon } from '../../../shared/ui/icon';
 import { Paginator } from '../../../shared/ui/paginator';
 import { SortHeader } from '../../../shared/ui/sort-header';
 import { Toast } from '../../../shared/ui/toast';
 import { Toaster } from '../../../shared/ui/toaster';
 import {
-  filterEmployees,
   fullName,
+  ListQuery,
   nextSort,
-  paginate,
-  SortDirection,
-  sortEmployees,
+  queryEmployees,
   SortKey,
+  SortState,
 } from '../data/employee-query';
 import { EmployeeStore } from '../data/employee-store';
 import { Employee } from '../data/employee.model';
@@ -27,7 +26,9 @@ import {
   toGroup,
   toPage,
   toPageSize,
+  toQueryParams,
   toSortKey,
+  toSortState,
   toStatus,
   toText,
 } from './list-params';
@@ -68,59 +69,56 @@ export class EmployeeList {
   protected readonly columns = COLUMNS;
   protected readonly sortOptions = SORT_OPTIONS;
   protected readonly pageSizes = PAGE_SIZES;
-  protected readonly filtersOpen = signal(false);
+  /** Baris employee yang baru disimpan. Disorot sekali, sampai filter, sort, atau halaman berubah. */
+  protected readonly highlighted = signal(this.store.takeLastAdded());
 
-  private readonly filtered = computed(() =>
-    filterEmployees(this.store.employees(), {
-      name: this.name(),
-      group: this.group(),
-      status: this.status(),
-    }),
-  );
-  private readonly sorted = computed(() => sortEmployees(this.filtered(), this.sort(), this.dir()));
+  /** Perubahan yang belum sampai ke URL. Dipakai lebih dulu, supaya ketikan dan klik cepat tidak hilang. */
+  private readonly pending = signal<Partial<ListQuery>>({});
+  protected readonly query = computed<ListQuery>(() => ({
+    name: this.name(),
+    group: this.group(),
+    status: this.status(),
+    sort: this.sort(),
+    dir: this.dir(),
+    page: this.page(),
+    size: this.size(),
+    ...this.pending(),
+  }));
 
-  protected readonly total = computed(() => this.filtered().length);
-  protected readonly pageCount = computed(() => Math.max(1, Math.ceil(this.total() / this.size())));
-  // Halaman di luar jangkauan, misalnya ?page=999, menampilkan halaman terakhir.
-  protected readonly currentPage = computed(() => Math.min(this.page(), this.pageCount()));
-  protected readonly rows = computed(() =>
-    paginate(this.sorted(), this.currentPage(), this.size()),
-  );
-
-  protected readonly activeFilterCount = computed(
-    () => [this.name().trim(), this.group(), this.status()].filter(Boolean).length,
-  );
-  protected readonly sortOption = computed(() =>
-    this.sort() ? `${this.sort()}-${this.dir()}` : '',
-  );
+  protected readonly result = computed(() => queryEmployees(this.store.employees(), this.query()));
+  protected readonly activeFilterCount = computed(() => {
+    const { name, group, status } = this.query();
+    return [name.trim(), group, status].filter(Boolean).length;
+  });
+  protected readonly sortOption = computed(() => {
+    const { sort, dir } = this.query();
+    return sort ? `${sort}-${dir}` : '';
+  });
 
   /** Mengetik nama mengganti entri riwayat, supaya Back tidak mundur satu huruf demi satu huruf. */
-  protected filterBy(changes: Params, isTyping = false): void {
-    this.navigate({ ...changes, page: null }, { replaceUrl: isTyping, scroll: 'manual' });
+  protected search(name: string): void {
+    void this.navigate({ name, page: 1 }, { replaceUrl: true, scroll: 'manual' });
+  }
+
+  protected filterBy(changes: Partial<ListQuery>): void {
+    void this.navigate({ ...changes, page: 1 }, { scroll: 'manual' });
   }
 
   protected clearFilters(): void {
-    this.filterBy({ name: null, group: null, status: null });
+    this.filterBy({ name: '', group: '', status: '' });
   }
 
   protected toggleSort(key: SortKey): void {
-    const next = nextSort({ key: this.sort(), direction: this.dir() }, key);
-    this.sortBy(next.key, next.direction);
+    this.sortBy(nextSort({ key: this.query().sort, direction: this.query().dir }, key));
   }
 
-  /** Nilai pilihan "Sort by" di ponsel berbentuk "basicSalary-desc". */
   protected chooseSort(event: Event): void {
-    const [key, direction] = (event.target as HTMLSelectElement).value.split('-');
-    this.sortBy(toSortKey(key), toDirection(direction));
-  }
-
-  protected changePageSize(size: number): void {
-    this.filterBy({ size: size === PAGE_SIZES[0] ? null : size });
+    this.sortBy(toSortState((event.target as HTMLSelectElement).value));
   }
 
   /** Kembali ke atas, supaya halaman berikutnya dibaca dari baris pertama. */
   protected goToPage(page: number): void {
-    this.navigate({ page: page > 1 ? page : null });
+    void this.navigate({ page });
   }
 
   /** Edit dan delete hanya contoh, jadi yang terjadi hanya notifikasi. */
@@ -129,15 +127,20 @@ export class EmployeeList {
     this.toaster.show(action, `${verb} ${fullName(employee)}`);
   }
 
-  private sortBy(key: SortKey | null, direction: SortDirection): void {
-    this.filterBy({ sort: key, dir: key && direction === 'desc' ? 'desc' : null });
+  private sortBy({ key, direction }: SortState): void {
+    this.filterBy({ sort: key, dir: direction });
   }
 
-  /** Nilai kosong dihapus dari URL supaya alamatnya tetap pendek. */
-  private navigate(changes: Params, options?: NavigationBehaviorOptions): void {
-    const queryParams = Object.fromEntries(
-      Object.entries(changes).map(([key, value]) => [key, value === '' ? null : value]),
-    );
-    void this.router.navigate([], { ...options, queryParams, queryParamsHandling: 'merge' });
+  private async navigate(
+    changes: Partial<ListQuery>,
+    options?: NavigationBehaviorOptions,
+  ): Promise<void> {
+    this.highlighted.set(null);
+    const pending = { ...this.pending(), ...changes };
+    this.pending.set(pending);
+    const queryParams = toQueryParams(pending);
+    await this.router.navigate([], { ...options, queryParams, queryParamsHandling: 'merge' });
+    // Kalau sudah ada perubahan yang lebih baru, giliran navigasi itu yang mengosongkannya.
+    if (this.pending() === pending) this.pending.set({});
   }
 }

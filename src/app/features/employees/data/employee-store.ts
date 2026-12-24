@@ -16,6 +16,9 @@ export class EmployeeStore {
   /** Employee yang baru disimpan. Barisnya disorot sebentar di List. */
   readonly lastAdded = signal<string | null>(null);
 
+  /** Panel Filters di ponsel. Disimpan di sini supaya tetap terbuka setelah kembali dari Detail. */
+  readonly filtersOpen = signal(false);
+
   constructor() {
     // effect() karena menyimpan ke localStorage adalah efek samping, bukan nilai turunan.
     effect(() => localStorage.setItem(STORAGE_KEY, JSON.stringify(this.items())));
@@ -28,6 +31,13 @@ export class EmployeeStore {
   add(employee: Employee): void {
     this.items.update((items) => [employee, ...items]);
     this.lastAdded.set(employee.username);
+  }
+
+  /** Dibaca sekali saja, supaya baris baru tidak disorot lagi setelah kembali dari Detail. */
+  takeLastAdded(): string | null {
+    const username = this.lastAdded();
+    this.lastAdded.set(null);
+    return username;
   }
 }
 

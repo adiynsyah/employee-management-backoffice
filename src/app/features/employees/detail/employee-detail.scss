@@ -25,6 +25,16 @@
   align-items: center;
 }
 
+// Kartu mini di List membesar menjadi kartu ini, lalu talinya turun. Hanya satu dari dua
+// versi kartu yang tampil, dan versi dengan display: none tidak ikut ditangkap.
+.hanger app-badge {
+  view-transition-name: badge;
+}
+
+.hanger app-lanyard {
+  view-transition-name: strap;
+}
+
 .large {
   flex: 1 0 320px;
   // Tali tetap menempel di header walaupun datanya lebih tinggi dari kartu.

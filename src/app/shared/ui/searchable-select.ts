@@ -39,6 +39,8 @@ export class SearchableSelect implements FormValueControl<string> {
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
 
   protected readonly isOpen = signal(false);
+  /** Panel dibuka ke atas kalau ruang di bawah tombol tidak cukup. Arah munculnya ikut. */
+  protected readonly opensUpward = signal(false);
   protected readonly query = signal('');
   protected readonly matches = computed(() => {
     const query = this.query().trim().toLowerCase();

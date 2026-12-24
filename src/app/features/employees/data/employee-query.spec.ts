@@ -1,4 +1,11 @@
-import { filterEmployees, fullName, nextSort, paginate, sortEmployees } from './employee-query';
+import {
+  filterEmployees,
+  fullName,
+  nextSort,
+  paginate,
+  queryEmployees,
+  sortEmployees,
+} from './employee-query';
 import { createSeedEmployees } from './employee.seed';
 
 describe('employee-query', () => {
@@ -60,6 +67,26 @@ describe('employee-query', () => {
 
   it('returns the remaining items on the last page', () => {
     expect(paginate([1, 2, 3, 4, 5], 3, 2)).toEqual([5]);
+  });
+
+  it('filters, sorts, and pages in one step', () => {
+    const query = {
+      ...noFilter,
+      group: 'Sales',
+      sort: 'name',
+      dir: 'asc',
+      page: 2,
+      size: 5,
+    } as const;
+    const result = queryEmployees(employees, query);
+    const everyone = sortEmployees(filterEmployees(employees, query), 'name', 'asc');
+    expect(result).toEqual({ rows: everyone.slice(5, 10), total: 12, page: 2, pageCount: 3 });
+  });
+
+  it('shows the last page when the page number is too large', () => {
+    const query = { ...noFilter, sort: null, dir: 'asc', page: 999, size: 50 } as const;
+    expect(queryEmployees(employees, query)).toMatchObject({ page: 3, pageCount: 3, total: 120 });
+    expect(queryEmployees([], query)).toMatchObject({ page: 1, pageCount: 1, total: 0 });
   });
 
   it('cycles a column from ascending to descending to the original order', () => {

@@ -26,6 +26,8 @@
   align-items: center;
   background: var(--strip-color);
   color: var(--strip-text);
+  // Warna group di form Add berganti halus, tidak meloncat.
+  transition: background-color 120ms linear;
 }
 
 .hole {

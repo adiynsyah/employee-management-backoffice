@@ -29,10 +29,13 @@
   [cdkConnectedOverlayOffsetY]="4"
   (overlayOutsideClick)="close()"
   (detach)="close()"
+  (positionChange)="opensUpward.set($event.connectionPair.overlayY === 'bottom')"
 >
   <div
     class="panel"
+    animate.enter="opening"
     role="dialog"
+    [class.upward]="opensUpward()"
     [attr.aria-label]="searchLabel()"
     cdkTrapFocus
     cdkTrapFocusAutoCapture

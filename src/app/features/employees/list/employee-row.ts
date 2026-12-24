@@ -14,7 +14,13 @@ import { EmployeeAction, EmployeeActions } from './employee-actions';
   template: `
     <th scope="row">
       <div class="person">
-        <app-badge size="mini" aria-hidden="true" [name]="name()" [color]="color()" />
+        <app-badge
+          size="mini"
+          aria-hidden="true"
+          [name]="name()"
+          [color]="color()"
+          [style.view-transition-name]="expands() ? 'badge' : null"
+        />
         <a
           class="name"
           [routerLink]="['/employees', employee().username]"
@@ -31,9 +37,14 @@ import { EmployeeAction, EmployeeActions } from './employee-actions';
     <td><app-employee-actions [name]="name()" (action)="action.emit($event)" /></td>
   `,
   styleUrl: './employee-row.scss',
+  host: { '[class.new]': 'highlighted()' },
 })
 export class EmployeeRow {
   readonly employee = input.required<Employee>();
+  /** Kartu mini baris ini membesar menjadi kartu Detail. Hanya satu baris yang boleh. */
+  readonly expands = input(false);
+  /** Baris employee yang baru disimpan, disorot sebentar. */
+  readonly highlighted = input(false);
   readonly opened = output();
   readonly action = output<EmployeeAction>();
 

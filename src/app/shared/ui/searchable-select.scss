@@ -35,6 +35,27 @@
   color: var(--color-ink);
 }
 
+// Panel terbuka dari sisi yang menempel ke tombol.
+.opening {
+  animation: open-down 120ms ease-out;
+
+  &.upward {
+    animation-name: open-up;
+  }
+}
+
+@keyframes open-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes open-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
 .search {
   padding: 12px;
   border-bottom: 1px solid var(--color-desk);

@@ -3,7 +3,9 @@ import {
   toGroup,
   toPage,
   toPageSize,
+  toQueryParams,
   toSortKey,
+  toSortState,
   toStatus,
   toText,
 } from './list-params';
@@ -30,6 +32,21 @@ describe('list-params', () => {
     expect(toText('ayu')).toBe('ayu');
     expect(toText(['ayu', 'eka'])).toBe('');
     expect(toText(undefined)).toBe('');
+  });
+
+  it('reads the "Sort by" option of the phone layout', () => {
+    expect(toSortState('basicSalary-desc')).toEqual({ key: 'basicSalary', direction: 'desc' });
+    expect(toSortState('')).toEqual({ key: null, direction: 'asc' });
+  });
+
+  it('leaves default values out of the URL', () => {
+    expect(toQueryParams({ name: '', dir: 'asc', page: 1, size: 10 })).toEqual({
+      name: null,
+      dir: null,
+      page: null,
+      size: null,
+    });
+    expect(toQueryParams({ group: 'Sales', page: 2 })).toEqual({ group: 'Sales', page: 2 });
   });
 
   it('turns invalid page numbers into page 1', () => {

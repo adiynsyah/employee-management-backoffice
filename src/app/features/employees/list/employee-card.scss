@@ -8,6 +8,19 @@
   background: var(--color-card);
 }
 
+// Kartu baru diberi garis biru, lalu garisnya memudar.
+:host(.new) {
+  outline: 2px solid transparent;
+  animation: highlight 1200ms ease-in;
+}
+
+@keyframes highlight {
+  0%,
+  60% {
+    outline-color: var(--color-blue);
+  }
+}
+
 .top,
 .bottom {
   display: flex;

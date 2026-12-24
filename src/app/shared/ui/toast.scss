@@ -1,3 +1,5 @@
+@use 'styles/breakpoints' as bp;
+
 :host {
   display: flex;
   align-items: center;
@@ -8,7 +10,14 @@
   padding: 4px 4px 4px 16px;
   border-radius: var(--radius-panel);
   font-weight: 600;
+}
+
+// Class dipasang lewat animate.enter dan animate.leave di halaman yang menampilkan notifikasi.
+:host(.entering) {
   animation: enter 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+:host(.leaving) {
+  animation: leave 160ms linear both;
 }
 :host([data-kind='edit']) {
   background: var(--color-yellow);
@@ -46,14 +55,26 @@ button {
 :host([data-kind='saved']) :focus-visible {
   outline-color: var(--color-card);
 }
+// Masuk dari tepi layar terdekat: atas di desktop dan tablet, bawah di ponsel.
 @keyframes enter {
   from {
     opacity: 0;
     transform: translateY(-16px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  :host {
-    animation: none;
+@keyframes enter-from-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+@include bp.phone {
+  :host(.entering) {
+    animation-name: enter-from-bottom;
   }
 }

@@ -6,7 +6,7 @@ import { Auth } from '../auth/auth';
   selector: 'app-shell',
   imports: [RouterOutlet],
   template: `
-    <header>
+    <header class="brand-bar">
       <div class="bar">
         <span class="app-name">Employee Backoffice</span>
         <div class="account">

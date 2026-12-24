@@ -71,6 +71,27 @@ h1 {
   }
 }
 
+// Berayun sedikit setelah kartu selesai turun dari balik header (400 ms, lihat _motion.scss).
+$drop-duration: 400ms;
+
+.hanger,
+.wide-preview {
+  transform-origin: top center;
+  animation: settle 700ms ease-out $drop-duration;
+}
+
+@keyframes settle {
+  25% {
+    transform: rotate(2deg);
+  }
+  55% {
+    transform: rotate(-1.5deg);
+  }
+  80% {
+    transform: rotate(0.5deg);
+  }
+}
+
 form {
   display: flex;
   flex-direction: column;

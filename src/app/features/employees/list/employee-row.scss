@@ -23,6 +23,18 @@ td {
   border-bottom: 0;
 }
 
+// Baris baru tampil seperti di-hover, lalu kembali putih.
+:host(.new) > * {
+  animation: highlight 1200ms ease-in;
+}
+
+@keyframes highlight {
+  0%,
+  60% {
+    background: var(--color-desk);
+  }
+}
+
 .person {
   display: flex;
   align-items: center;

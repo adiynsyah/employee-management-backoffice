@@ -73,6 +73,9 @@ const SHAPES: Record<LanyardSize, LanyardShape> = {
     svg {
       display: block;
     }
+    path {
+      transition: fill 120ms linear;
+    }
   `,
   host: { '[style.margin-bottom.px]': '-shape().overlap' },
 })

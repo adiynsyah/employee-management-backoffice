@@ -1,0 +1,141 @@
+// Nama transisi harus unik di satu halaman. Versi kartu yang disembunyikan dengan
+// display: none tidak ikut ditangkap, jadi tidak bentrok dengan versi yang tampil.
+.brand-bar {
+  view-transition-name: brand-bar;
+}
+.hanging-card {
+  view-transition-name: hanging-card;
+}
+
+$ease: cubic-bezier(0.4, 0, 0.1, 1);
+
+// Di tengah transisi, halaman lama dan baru sama-sama setengah transparan. Latar ini membuat
+// layar di belakangnya tetap berwarna, dan di WebKit mencegah bingkai sebelumnya membekas.
+::view-transition {
+  background: var(--color-desk);
+}
+
+// Halaman biasa: yang lama memudar, yang baru masuk dari bawah.
+::view-transition-old(root) {
+  animation: fade-out 160ms linear both;
+}
+::view-transition-new(root) {
+  animation: rise 240ms ease-out 120ms both;
+}
+
+// Panel Login menyusut menjadi header, dan sebaliknya.
+::view-transition-group(brand-bar) {
+  overflow: clip;
+  animation-duration: 400ms;
+  animation-timing-function: $ease;
+}
+::view-transition-old(brand-bar),
+::view-transition-new(brand-bar) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  mix-blend-mode: normal;
+  animation: none;
+}
+[data-transition='log-in']::view-transition-new(brand-bar) {
+  animation: fade-in 120ms linear 400ms both;
+}
+[data-transition='log-out']::view-transition-new(brand-bar) {
+  animation: fade-in 100ms linear both;
+}
+// Antarhalaman, header menutupi kartu yang naik atau turun di baliknya.
+[data-transition='page']::view-transition-group(brand-bar) {
+  z-index: 2;
+}
+
+// Kartu yang menggantung ditarik ke balik header, atau turun darinya.
+::view-transition-old(hanging-card):only-child {
+  animation: lift 400ms $ease both;
+}
+::view-transition-new(hanging-card):only-child {
+  animation: drop 400ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+[data-transition='page']::view-transition-old(hanging-card):only-child {
+  animation-duration: 240ms;
+}
+[data-transition='log-out']::view-transition-new(hanging-card):only-child {
+  animation-timing-function: $ease;
+}
+
+// Kartu mini di baris membesar menjadi kartu Detail.
+::view-transition-group(badge) {
+  animation-duration: 360ms;
+  animation-timing-function: $ease;
+  z-index: 1;
+}
+::view-transition-old(badge),
+::view-transition-new(badge) {
+  height: 100%;
+}
+// Antara List dan Add tidak ada pasangannya, jadi kartu mini ikut gerakan halaman.
+::view-transition-old(badge):only-child {
+  animation: fade-out 160ms linear both;
+}
+::view-transition-new(badge):only-child {
+  animation: rise 240ms ease-out 120ms both;
+}
+// Tali baru turun setelah kartu sampai, dan digulung lebih dulu saat kembali.
+// Klipnya menumpuk di atas kartu, jadi tali ikut dinaikkan setinggi kartu.
+::view-transition-group(strap) {
+  z-index: 1;
+}
+::view-transition-new(strap):only-child {
+  animation: unroll 180ms ease-out 260ms both;
+}
+::view-transition-old(strap):only-child {
+  animation: unroll 100ms ease-in reverse both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes drop {
+  from {
+    transform: translateY(-100vh);
+  }
+}
+@keyframes lift {
+  to {
+    transform: translateY(-100vh);
+  }
+}
+@keyframes unroll {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+// Halaman tetap berganti, hanya tanpa gerakan. Elemen yang memakai animate.leave
+// langsung dilepas karena Angular tidak menemukan animasi yang perlu ditunggu.
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

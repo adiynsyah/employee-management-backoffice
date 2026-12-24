@@ -50,11 +50,13 @@
 </main>
 
 <aside aria-label="ID card preview">
-  <div class="hanger large">
+  <!-- Panel dan kartu bersaudara, supaya masing-masing bisa bertransisi sendiri. -->
+  <div class="panel brand-bar"></div>
+  <div class="hanger large hanging-card" [attr.data-shake]="shake()">
     <app-lanyard size="large" />
     <app-badge size="large" [name]="displayName()" [username]="username()" />
   </div>
-  <div class="hanger wide">
+  <div class="hanger wide hanging-card" [attr.data-shake]="shake()">
     <app-lanyard size="wide" />
     <app-badge size="wide" [name]="displayName()" [username]="username()" />
   </div>

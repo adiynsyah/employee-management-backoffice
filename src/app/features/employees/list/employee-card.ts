@@ -19,7 +19,13 @@ import { EmployeeAction, EmployeeActions } from './employee-actions';
         queryParamsHandling="preserve"
         (click)="opened.emit()"
       >
-        <app-badge size="mini" aria-hidden="true" [name]="name()" [color]="color()" />
+        <app-badge
+          size="mini"
+          aria-hidden="true"
+          [name]="name()"
+          [color]="color()"
+          [style.view-transition-name]="expands() ? 'badge' : null"
+        />
         <span class="text">
           <span class="name">{{ name() }}</span>
           <span class="group">{{ employee().group }}</span>
@@ -33,9 +39,14 @@ import { EmployeeAction, EmployeeActions } from './employee-actions';
     </div>
   `,
   styleUrl: './employee-card.scss',
+  host: { '[class.new]': 'highlighted()' },
 })
 export class EmployeeCard {
   readonly employee = input.required<Employee>();
+  /** Kartu mini baris ini membesar menjadi kartu Detail. Hanya satu baris yang boleh. */
+  readonly expands = input(false);
+  /** Baris employee yang baru disimpan, disorot sebentar. */
+  readonly highlighted = input(false);
   readonly opened = output();
   readonly action = output<EmployeeAction>();
 
