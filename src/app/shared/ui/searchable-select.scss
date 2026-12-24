@@ -9,10 +9,6 @@
   gap: 8px;
   text-align: left;
 
-  &[aria-invalid='true'] {
-    border-color: var(--color-delete);
-  }
-
   svg {
     flex: none;
   }
@@ -22,6 +18,11 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+// Tanpa pilihan "kosong" seperti "All groups", teks pengganti tampil redup seperti placeholder input.
+.placeholder {
+  color: var(--color-muted);
 }
 
 // Pane overlay memakai flex, jadi panel perlu diminta mengisi lebar pane.

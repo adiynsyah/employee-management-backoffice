@@ -1,7 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { Icon } from './icon';
 
-export type ToastKind = 'edit' | 'delete';
+export type ToastKind = 'edit' | 'delete' | 'saved';
 
 /** Notifikasi singkat. Kapan muncul dan hilangnya diatur oleh `Toaster`. */
 @Component({

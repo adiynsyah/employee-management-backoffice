@@ -1,0 +1,59 @@
+@use '@angular/material' as mat;
+
+// Kalender Angular Material mengikuti warna dan bentuk desain.
+html {
+  color-scheme: light;
+  @include mat.theme(
+    (
+      color: mat.$azure-palette,
+      typography: 'Archivo Variable',
+      density: 0,
+    )
+  );
+  @include mat.datepicker-overrides(
+    (
+      calendar-container-background-color: var(--color-card),
+      calendar-container-text-color: var(--color-ink),
+      calendar-container-shape: 8px,
+      calendar-container-elevation-shadow: none,
+      calendar-date-selected-state-background-color: var(--color-blue),
+      calendar-date-selected-state-text-color: var(--color-card),
+      calendar-date-today-outline-color: var(--color-blue),
+      calendar-date-hover-state-background-color: var(--color-desk),
+      calendar-date-disabled-state-text-color: var(--color-muted),
+      toggle-icon-color: var(--color-ink),
+      toggle-active-state-icon-color: var(--color-blue),
+    )
+  );
+}
+
+.mat-datepicker-content {
+  border: 1px solid var(--color-muted);
+}
+
+// Tombol kalender seukuran area klik minimal, dengan sudut yang sama seperti tombol lain.
+.mat-datepicker-toggle {
+  @include mat.icon-button-overrides(
+    (
+      state-layer-size: 44px,
+      container-shape: var(--radius-control),
+      icon-size: 20px,
+    )
+  );
+}
+
+// Tanggal di kalender memakai kotak bersudut seperti tombol, bukan lingkaran.
+// Selektornya dua kelas supaya menang dari style bawaan yang dimuat setelah file ini.
+.mat-calendar-body-cell .mat-calendar-body-cell-content {
+  border-radius: var(--radius-control);
+}
+
+.mat-calendar-body-cell .mat-calendar-body-today {
+  border-width: 2px;
+  font-weight: 700;
+}
+
+// Tanggal setelah hari ini dicoret, supaya tidak hanya dibedakan lewat warna.
+.mat-calendar-body-disabled > .mat-calendar-body-cell-content {
+  text-decoration: line-through;
+}

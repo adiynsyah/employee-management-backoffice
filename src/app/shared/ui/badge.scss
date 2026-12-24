@@ -195,8 +195,17 @@
   }
 }
 
+// Lebar bawaan untuk Login. Halaman lain bisa melebarkannya lewat --badge-wide-width.
+// Kartu karyawan menampilkan group di depan username, karena strip ini terlalu tipis untuk label.
 :host([data-size='wide']) {
-  width: 280px;
+  width: var(--badge-wide-width, 280px);
+  max-width: 100%;
+
+  .group {
+    margin-right: 4px;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
 
   .strip {
     height: 20px;

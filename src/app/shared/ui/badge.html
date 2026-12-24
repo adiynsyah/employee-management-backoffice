@@ -21,7 +21,12 @@
     </div>
     <div class="text">
       <span class="name" [class.placeholder]="!name()">{{ name() || namePlaceholder() }}</span>
-      <span class="username">{{ username() || 'username' }}</span>
+      <span class="username">
+        @if (size() === 'wide' && color()) {
+          <span class="group">{{ label() }}</span>
+        }
+        {{ username() || 'username' }}
+      </span>
     </div>
   </div>
 }

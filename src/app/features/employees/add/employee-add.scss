@@ -1,0 +1,132 @@
+@use 'styles/breakpoints' as bp;
+
+$page-bottom: 40px;
+$phone-gutter: 16px;
+
+// Desktop: form di kiri, kartu yang tergantung dari garis header di kanan.
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px 80px;
+  padding-bottom: $page-bottom;
+}
+
+.content {
+  flex: 999 1 640px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 32px;
+
+  @include bp.phone {
+    padding-top: 24px;
+  }
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 700;
+
+  @include bp.phone {
+    font-size: 28px;
+    line-height: 32px;
+  }
+}
+
+// Tablet dan ponsel: kartu mendatar di samping atau di bawah judul, tanpa tali.
+.wide-preview {
+  display: none;
+  --badge-wide-width: 100%;
+
+  @include bp.below-desktop {
+    display: block;
+    flex: 0 1 320px;
+  }
+
+  @include bp.phone {
+    flex: 1 0 100%;
+  }
+}
+
+.hanger {
+  flex: 1 0 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @include bp.below-desktop {
+    display: none;
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+// Dua kolom selama masing-masing masih selebar 300 px, selain itu satu kolom.
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 8px 24px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+// Tombol kalender ditaruh di dalam input, jadi teks diberi ruang di kanan.
+.date {
+  position: relative;
+
+  .control {
+    padding-right: 52px;
+  }
+
+  mat-datepicker-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  > * {
+    min-width: 128px;
+    height: 48px;
+    padding: 0 24px;
+  }
+
+  // Ponsel: tombol menempel di bawah layar supaya Save selalu terjangkau.
+  @include bp.phone {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    margin: 0 (-$phone-gutter) (-$page-bottom);
+    padding: 12px $phone-gutter;
+    background: var(--color-card);
+    border-top: 1px solid var(--color-muted);
+
+    > * {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+}

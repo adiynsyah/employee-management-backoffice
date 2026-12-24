@@ -12,7 +12,12 @@
   [attr.aria-expanded]="isOpen()"
   (click)="isOpen.set(!isOpen())"
 >
-  <span class="trigger-text" [id]="inputId() + '-value'">{{ value() || placeholder() }}</span>
+  <span
+    class="trigger-text"
+    [class.placeholder]="!value() && !emptyOption()"
+    [id]="inputId() + '-value'"
+    >{{ value() || placeholder() }}</span
+  >
   <svg appIcon="chevron" />
 </button>
 

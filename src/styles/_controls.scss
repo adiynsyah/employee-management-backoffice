@@ -13,6 +13,22 @@
     color: var(--color-muted);
     opacity: 1;
   }
+
+  // Garis 2 px, padding dikurangi 1 px supaya teks tidak bergeser.
+  &[aria-invalid='true'] {
+    padding: 0 11px;
+    border: 2px solid var(--color-delete);
+  }
+}
+
+textarea.control {
+  height: 96px;
+  padding: 10px 12px;
+  resize: vertical;
+
+  &[aria-invalid='true'] {
+    padding: 9px 11px;
+  }
 }
 
 // Panah select dibuat sendiri supaya sama di semua browser.
@@ -69,6 +85,8 @@
   padding: 0 16px;
   border: 1px solid var(--color-muted);
   background: var(--color-card);
+  // Dipakai juga di link, misalnya Cancel, jadi warna link bawaan ditimpa.
+  color: var(--color-ink);
 
   &:hover {
     background: var(--color-ink);

@@ -1,7 +1,17 @@
+@use './breakpoints' as bp;
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+// Di ponsel, tombol Save dan Cancel menempel di bawah layar. Tanpa ruang ini,
+// field yang difokus dengan Tab bisa tertutup tombol itu.
+html {
+  @include bp.phone {
+    scroll-padding-bottom: 120px;
+  }
 }
 
 body {

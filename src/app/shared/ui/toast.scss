@@ -18,6 +18,10 @@
   background: var(--color-delete);
   color: var(--color-card);
 }
+:host([data-kind='saved']) {
+  background: var(--color-success);
+  color: var(--color-card);
+}
 svg {
   flex: none;
 }
@@ -37,8 +41,9 @@ button {
   background: none;
   color: inherit;
 }
-// Outline biru tidak terlihat di atas notifikasi delete yang merah.
-:host([data-kind='delete']) :focus-visible {
+// Outline biru tidak terlihat di atas notifikasi merah dan hijau.
+:host([data-kind='delete']) :focus-visible,
+:host([data-kind='saved']) :focus-visible {
   outline-color: var(--color-card);
 }
 @keyframes enter {

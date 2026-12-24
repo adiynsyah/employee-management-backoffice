@@ -1,0 +1,130 @@
+<div class="content">
+  <div class="heading">
+    <h1>Add employee</h1>
+    <div class="wide-preview" role="group" aria-label="ID card preview">
+      <app-badge
+        size="wide"
+        namePlaceholder="Full name"
+        [name]="previewName()"
+        [username]="previewUsername()"
+        [color]="previewColor()"
+        [label]="previewLabel()"
+      />
+    </div>
+  </div>
+
+  <form [formRoot]="employeeForm">
+    <div class="fields">
+      <app-field label="Username" inputId="username" [field]="employeeForm.username">
+        <input
+          id="username"
+          type="text"
+          class="control"
+          autocomplete="off"
+          [formField]="employeeForm.username"
+        />
+      </app-field>
+      <app-field label="Email" inputId="email" [field]="employeeForm.email">
+        <input
+          id="email"
+          type="email"
+          class="control"
+          autocomplete="off"
+          [formField]="employeeForm.email"
+        />
+      </app-field>
+      <app-field label="First name" inputId="firstName" [field]="employeeForm.firstName">
+        <input
+          id="firstName"
+          type="text"
+          class="control"
+          autocomplete="off"
+          [formField]="employeeForm.firstName"
+        />
+      </app-field>
+      <app-field label="Last name" inputId="lastName" [field]="employeeForm.lastName">
+        <input
+          id="lastName"
+          type="text"
+          class="control"
+          autocomplete="off"
+          [formField]="employeeForm.lastName"
+        />
+      </app-field>
+      <app-field label="Birth date" inputId="birthDate" [field]="employeeForm.birthDate">
+        <div class="date">
+          <input
+            id="birthDate"
+            aria-labelledby="birthDate-label"
+            class="control"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="dd/mm/yyyy"
+            [formField]="employeeForm.birthDate"
+            [matDatepicker]="calendar"
+            [max]="today"
+          />
+          <mat-datepicker-toggle aria-label="Open birth date calendar" [for]="calendar">
+            <svg matDatepickerToggleIcon appIcon="calendar" />
+          </mat-datepicker-toggle>
+          <mat-datepicker #calendar startView="multi-year" />
+        </div>
+      </app-field>
+      <app-field label="Group" inputId="group" [field]="employeeForm.group">
+        <app-searchable-select
+          inputId="group"
+          labelledBy="group-label"
+          placeholder="Choose a group"
+          searchLabel="Search group"
+          [options]="groups"
+          [swatches]="groupColors"
+          [formField]="employeeForm.group"
+        />
+      </app-field>
+      <app-field label="Status" inputId="status" [field]="employeeForm.status">
+        <div class="select">
+          <select id="status" class="control" [formField]="employeeForm.status">
+            <option value="">Choose a status</option>
+            @for (status of statuses; track status) {
+              <option [value]="status">{{ status }}</option>
+            }
+          </select>
+          <svg appIcon="chevron" />
+        </div>
+      </app-field>
+      <app-field label="Basic salary" inputId="basicSalary" [field]="employeeForm.basicSalary">
+        <app-salary-input inputId="basicSalary" [formField]="employeeForm.basicSalary" />
+      </app-field>
+      <app-field
+        class="full"
+        label="Description"
+        inputId="description"
+        [field]="employeeForm.description"
+      >
+        <textarea
+          id="description"
+          class="control"
+          rows="3"
+          [formField]="employeeForm.description"
+        ></textarea>
+      </app-field>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="button-primary">Save</button>
+      <a class="button-secondary" routerLink="/employees" queryParamsHandling="preserve">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<aside class="hanger" aria-label="ID card preview">
+  <app-lanyard size="medium" [strapColor]="previewColor()" clipColor="var(--color-yellow)" />
+  <app-badge
+    size="medium"
+    namePlaceholder="Full name"
+    [name]="previewName()"
+    [username]="previewUsername()"
+    [color]="previewColor()"
+    [label]="previewLabel()"
+  />
+</aside>
