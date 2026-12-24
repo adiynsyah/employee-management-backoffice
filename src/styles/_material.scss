@@ -42,6 +42,13 @@ html {
   );
 }
 
+// Style bawaan memasang outline: none, jadi fokus keyboard dikembalikan seperti tombol lain.
+.mat-datepicker-toggle .mat-mdc-button-base:focus-visible,
+.mat-datepicker-content .mat-mdc-button-base:focus-visible,
+.mat-calendar-body-cell:focus-visible .mat-calendar-body-cell-content {
+  outline: 4px solid var(--color-blue);
+}
+
 // Tanggal di kalender memakai kotak bersudut seperti tombol, bukan lingkaran.
 // Selektornya dua kelas supaya menang dari style bawaan yang dimuat setelah file ini.
 .mat-calendar-body-cell .mat-calendar-body-cell-content {

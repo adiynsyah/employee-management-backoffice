@@ -64,6 +64,11 @@ export class SearchableSelect implements FormValueControl<string> {
     this.close();
   }
 
+  /** Fokus yang pindah ke panel belum berarti field ini dilewati. */
+  protected leaveTrigger(): void {
+    if (!this.isOpen()) this.touched.set(true);
+  }
+
   protected close(): void {
     this.isOpen.set(false);
     this.query.set('');

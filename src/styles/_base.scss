@@ -7,10 +7,10 @@
 }
 
 // Di ponsel, tombol Save dan Cancel menempel di bawah layar. Tanpa ruang ini,
-// field yang difokus dengan Tab bisa tertutup tombol itu.
+// field yang difokus dan pesan errornya bisa tertutup tombol itu. Cukup untuk field tertinggi.
 html {
   @include bp.phone {
-    scroll-padding-bottom: 120px;
+    scroll-padding-bottom: 180px;
   }
 }
 

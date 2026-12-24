@@ -11,6 +11,7 @@
   aria-haspopup="dialog"
   [attr.aria-expanded]="isOpen()"
   (click)="isOpen.set(!isOpen())"
+  (blur)="leaveTrigger()"
 >
   <span
     class="trigger-text"
