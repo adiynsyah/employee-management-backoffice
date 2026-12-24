@@ -106,7 +106,7 @@ src/
 docs/                screenshot untuk README
 ```
 
-## Asumsi
+## Tambahan
 
 - `description` dibuat sebagai teks, walau soal menulis tipenya datetime.
 - `birthDate` diisi tanggal saja tanpa jam, dan `basicSalary` diisi rupiah bulat tanpa sen.
